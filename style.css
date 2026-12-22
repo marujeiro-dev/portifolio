@@ -1,0 +1,572 @@
+:root {
+  /* Papel fosco / Off-White equilibrado */
+  --bg: #ECECE8;
+  --surface: #E2E2DD;
+  --text-primary: #1F1F1D;
+  --text-secondary: #5C5C58;
+  --border: #C9C9C3;
+  --dark-block: #1F1F1D;
+  --dark-block-text: #ECECE8;
+  --dark-block-muted: #A6A6A0;
+}
+
+[data-theme="dark"] {
+  /* Carvão / Grafite escuro equilibrado */
+  --bg: #1F1F1D;
+  --surface: #282825;
+  --text-primary: #ECECE8;
+  --text-secondary: #9C9C96;
+  --border: #363632;
+  --dark-block: #ECECE8;
+  --dark-block-text: #1F1F1D;
+  --dark-block-muted: #5C5C58;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body {
+  font-weight: 300;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* Top Bar */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+}
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.square-icon {
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--text-primary);
+  display: inline-block;
+}
+
+.brand {
+  font-weight: 500;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.top-nav {
+  display: flex;
+  gap: 24px;
+}
+
+.top-nav a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.top-nav a:hover {
+  color: var(--text-primary);
+}
+
+#theme-toggle {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  padding: 6px 12px;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+#theme-toggle:hover {
+  border-color: var(--text-primary);
+}
+
+/* Capa Arquitetônica */
+.arch-cover {
+  padding: 56px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.cover-frame {
+  position: relative;
+  padding: 40px 44px;
+  border: 1px solid var(--border);
+}
+
+.corner-top-left {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 90px;
+  height: 140px;
+  border-top: 2px solid var(--text-primary);
+  border-left: 2px solid var(--text-primary);
+  pointer-events: none;
+}
+
+.cover-header {
+  padding-left: 24px;
+  margin-bottom: 36px;
+}
+
+.arch-title {
+  font-size: clamp(2.8rem, 6vw, 4.4rem);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.arch-subtitle {
+  font-size: 0.78rem;
+  letter-spacing: 0.24em;
+  color: var(--text-secondary);
+}
+
+/* Caixa Central Escura da Capa */
+.cover-hero-box {
+  background-color: var(--dark-block);
+  color: var(--dark-block-text);
+  padding: 56px 48px;
+  margin-left: 24px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.hero-statement {
+  font-size: clamp(1.35rem, 2.6vw, 1.95rem);
+  font-weight: 300;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  max-width: 680px;
+  margin-bottom: 18px;
+}
+
+.hero-sub {
+  font-size: 0.95rem;
+  color: var(--dark-block-muted);
+  max-width: 580px;
+  margin-bottom: 32px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+}
+
+.btn-solid,
+.btn-outline {
+  font-size: 0.82rem;
+  font-weight: 400;
+  padding: 10px 22px;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: opacity 0.2s ease;
+}
+
+.btn-solid {
+  background-color: var(--dark-block-text);
+  color: var(--dark-block);
+}
+
+.btn-solid:hover {
+  opacity: 0.85;
+}
+
+.btn-outline {
+  border: 1px solid currentColor;
+  color: var(--dark-block-text);
+}
+
+.btn-outline:hover {
+  opacity: 0.75;
+}
+
+/* Rodapé da Capa */
+.cover-footer-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 32px;
+  margin-top: 36px;
+  padding-left: 24px;
+  align-items: end;
+}
+
+.cover-author-box {
+  position: relative;
+  padding: 16px 0 16px 20px;
+}
+
+.corner-bottom-left {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 60px;
+  height: 44px;
+  border-bottom: 2px solid var(--text-primary);
+  border-left: 2px solid var(--text-primary);
+}
+
+.cover-author-box h3 {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  margin-bottom: 4px;
+}
+
+.cover-author-box p {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.cover-meta-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  border-left: 1px solid var(--border);
+  padding-left: 24px;
+}
+
+.cover-meta-box strong {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  margin-bottom: 4px;
+}
+
+.cover-meta-box span {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* Seção Dividida (Sobre + Índice) */
+.split-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 56px 0;
+  border: 1px solid var(--border);
+}
+
+.split-dark {
+  background-color: var(--dark-block);
+  color: var(--dark-block-text);
+  padding: 56px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.block-label {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  opacity: 0.7;
+  margin-bottom: 24px;
+}
+
+.dark-paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--dark-block-muted);
+}
+
+.split-light {
+  display: flex;
+  flex-direction: column;
+}
+
+.split-media-top {
+  background-color: var(--surface);
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
+}
+
+.toc-box {
+  padding: 40px 44px;
+}
+
+.toc-title {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  margin-bottom: 28px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.toc-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: opacity 0.2s ease;
+}
+
+.toc-item:hover {
+  opacity: 0.7;
+}
+
+.toc-num {
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1;
+  padding-right: 10px;
+  border-right: 1px solid var(--border);
+}
+
+.toc-info strong {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+}
+
+.toc-info span {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* Seções Modulares */
+.modular-section {
+  padding: 56px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-bar h2 {
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+}
+
+.section-bar span {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: var(--text-secondary);
+}
+
+/* Cards de Projeto Arquitetônicos */
+.projects-arch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.arch-card {
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+
+.arch-card-media {
+  background-color: var(--dark-block);
+  color: var(--dark-block-muted);
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+}
+
+.arch-card-body {
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.arch-num {
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.short-rule {
+  width: 24px;
+  height: 2px;
+  background-color: var(--text-primary);
+  margin: 12px 0 16px;
+}
+
+.arch-card-body h3 {
+  font-size: 1.05rem;
+  font-weight: 400;
+  margin-bottom: 6px;
+}
+
+.arch-tags {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.arch-desc {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+  flex: 1;
+}
+
+.arch-links {
+  display: flex;
+  gap: 16px;
+}
+
+.arch-links a {
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 2px;
+}
+
+.arch-links a:hover {
+  border-color: var(--text-primary);
+}
+
+/* Stack Grid */
+.stack-arch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.stack-arch-col {
+  border: 1px solid var(--border);
+  padding: 28px 24px;
+}
+
+.stack-arch-col h3 {
+  font-size: 0.95rem;
+  font-weight: 400;
+  margin-bottom: 16px;
+}
+
+.stack-arch-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stack-arch-col li {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+/* Footer Final */
+.arch-footer {
+  margin: 56px 0 48px;
+  border: 1px solid var(--border);
+}
+
+.arch-footer-dark {
+  background-color: var(--dark-block);
+  color: var(--dark-block-text);
+  padding: 56px 48px;
+}
+
+.arch-footer-dark h2 {
+  font-size: clamp(1.3rem, 2.5vw, 1.85rem);
+  font-weight: 300;
+  max-width: 620px;
+  margin-bottom: 28px;
+}
+
+.arch-contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+
+.arch-contact-links a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 4px;
+  font-size: 0.9rem;
+}
+
+.arch-footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 48px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 820px) {
+  .split-section,
+  .projects-arch-grid,
+  .stack-arch-grid,
+  .cover-footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .top-nav {
+    display: none;
+  }
+  .cover-frame,
+  .cover-hero-box,
+  .split-dark,
+  .toc-box,
+  .arch-footer-dark {
+    padding: 32px 24px;
+    margin-left: 0;
+  }
+  .arch-footer-bottom {
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px 24px;
+  }
+}
